@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+:root {
+  --background: oklch(0.3467 0.03 250.59);
+  --foreground: oklch(0.96 0.01 240);
+  --card: oklch(0.2264 0.0118 237.25);
+  --popover: oklch(0.2264 0.0118 237.25);
+  --primary: oklch(0.6488 0.1917 251.66);
+  --primary-foreground: oklch(0.98 0.01 240);
+  --danger: oklch(0.65 0.22 24);
+  --border: oklch(0.55 0.02 240);
+  --ring: oklch(0.6488 0.1917 251.66);
+  --input: oklch(0.27 0.02 240);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-popover: var(--popover);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-danger: var(--danger);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --shadow-glow: 0 0 0 2px var(--primary), 0 0 6px 0px var(--primary);
+
+  @keyframes corner-pulse-tl {
+    0%,
+    100% {
+      top: -0.25rem;
+      left: -0.25rem;
+    }
+    50% {
+      top: -0.4rem;
+      left: -0.4rem;
+    }
+  }
+  @keyframes corner-pulse-tr {
+    0%,
+    100% {
+      top: -0.25rem;
+      right: -0.25rem;
+    }
+    50% {
+      top: -0.4rem;
+      right: -0.4rem;
+    }
+  }
+  @keyframes corner-pulse-bl {
+    0%,
+    100% {
+      bottom: -0.25rem;
+      left: -0.25rem;
+    }
+    50% {
+      bottom: -0.4rem;
+      left: -0.4rem;
+    }
+  }
+  @keyframes corner-pulse-br {
+    0%,
+    100% {
+      bottom: -0.25rem;
+      right: -0.25rem;
+    }
+    50% {
+      bottom: -0.4rem;
+      right: -0.4rem;
+    }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border ring-ring outline-ring;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  button {
+    @apply cursor-pointer;
+  }
+}
