@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
 	"net/http"
 	"os/exec"
 	"path/filepath"
@@ -76,6 +77,8 @@ func (s *PalServer) Start() error {
 	cmd.SysProcAttr = &syscall.SysProcAttr{
 		Setsid: true,
 	}
+	cmd.Stdout = io.Discard
+	cmd.Stderr = io.Discard
 
 	err := cmd.Start()
 	if err != nil {

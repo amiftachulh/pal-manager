@@ -47,6 +47,7 @@ ExecStart=<path-to-pal-manager>/pal-manager start
 Restart=on-failure
 User=<username>
 WorkingDirectory=<path-to-pal-manager>
+KillMode=process
 
 [Install]
 WantedBy=multi-user.target
