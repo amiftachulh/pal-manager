@@ -27,9 +27,9 @@ export async function initAuth() {
     if (!res.ok) {
       if (res.status === 401) {
         localStorage.removeItem("token")
-      } else {
-        throw new Error("Failed to check auth")
+        return
       }
+      throw new Error("Check auth failed")
     }
 
     auth.isAuthenticated = true
