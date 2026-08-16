@@ -70,7 +70,7 @@ func (s *WebServer) authenticateSSE(next http.Handler) http.Handler {
 
 var ErrNoUserInContext = errors.New("no user found in context")
 
-func getUser(ctx context.Context) (*jwt.RegisteredClaims, error) {
+func getJWTCLaims(ctx context.Context) (*jwt.RegisteredClaims, error) {
 	claims, ok := ctx.Value(userContextKey).(*jwt.RegisteredClaims)
 	if !ok {
 		return nil, ErrNoUserInContext

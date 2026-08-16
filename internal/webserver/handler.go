@@ -9,6 +9,7 @@ import (
 	"net/http"
 	"path"
 	"strings"
+	"time"
 
 	"github.com/alexedwards/argon2id"
 	"github.com/amiftachulh/pal-manager/internal/palserver"
@@ -60,7 +61,7 @@ func (s *WebServer) handleLogin(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *WebServer) handleCheck(w http.ResponseWriter, r *http.Request) {
-	user, err := getUser(r.Context())
+	user, err := getJWTCLaims(r.Context())
 	if err != nil {
 		serverError(w)
 		return
@@ -74,7 +75,7 @@ func (s *WebServer) handleCheck(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *WebServer) handleEvents(w http.ResponseWriter, r *http.Request) {
-	user, err := getUser(r.Context())
+	claims, err := getJWTCLaims(r.Context())
 	if err != nil {
 		serverError(w)
 		return
@@ -107,7 +108,7 @@ func (s *WebServer) handleEvents(w http.ResponseWriter, r *http.Request) {
 
 	client := &SSEClient{
 		connID: uuid.NewString(),
-		userID: user.Subject,
+		userID: claims.Subject,
 		stream: make(chan string, 10),
 	}
 
@@ -118,11 +119,33 @@ func (s *WebServer) handleEvents(w http.ResponseWriter, r *http.Request) {
 		s.hub.Unregister(client.connID)
 	}()
 
+	var expiryTimer *time.Timer
+	if claims.ExpiresAt != nil {
+		expiryTimer = time.NewTimer(time.Until(claims.ExpiresAt.Time))
+		defer expiryTimer.Stop()
+	}
+
 	for {
 		select {
 		case <-r.Context().Done():
 			log.Printf("[SSE] Context cancelled: %s", client.connID)
 			return
+
+		case <-expiryTimer.C:
+			log.Printf("[SSE] JWT expired, closing connection: %s", client.connID)
+			_, err := fmt.Fprintf(w, "event: close\ndata: {}\n\n")
+			if err != nil {
+				return
+			}
+
+			err = rc.Flush()
+			if err != nil {
+				return
+			}
+
+			s.hub.Unregister(client.connID)
+			return
+
 		case msg, ok := <-client.stream:
 			if !ok {
 				return

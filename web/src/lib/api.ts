@@ -13,7 +13,7 @@ export async function privateApi(url: string, options: RequestInit = {}): Promis
   })
 
   if (res.status === 401) {
-    toast.error("Session expired. Please log in again.")
+    toast.warning("Session expired. Please log in again.")
     auth.isAuthenticated = false
     auth.token = null
   }

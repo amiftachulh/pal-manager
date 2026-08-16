@@ -32,6 +32,7 @@
       cancelButton:
         "rounded-none border border-border bg-transparent text-foreground text-xs px-3 py-1 opacity-70",
       closeButton: "rounded-none border border-border bg-card text-foreground",
+      warning: "border-warning!",
       error: "border-danger!",
     },
   }}

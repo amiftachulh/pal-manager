@@ -56,6 +56,7 @@
   }
 
   onMount(() => {
+    let sessionExpired = false
     const eventSource = new EventSource(`/api/server/events?token=${auth.token}`)
 
     eventSource.addEventListener("message", (e) => {
@@ -63,7 +64,19 @@
       server = data
     })
 
+    eventSource.addEventListener("close", () => {
+      sessionExpired = true
+      logout()
+      toast.warning("Session expired. Please log in again.")
+      eventSource.close()
+    })
+
     eventSource.addEventListener("error", () => {
+      if (sessionExpired || eventSource.readyState === eventSource.CLOSED) {
+        eventSource.close()
+        return
+      }
+
       toast.error("Error connecting to server")
       server = {
         state: "offline",

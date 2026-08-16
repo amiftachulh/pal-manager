@@ -7,6 +7,7 @@
   --popover: oklch(0.2264 0.0118 237.25);
   --primary: oklch(0.6488 0.1917 251.66);
   --primary-foreground: oklch(0.98 0.01 240);
+  --warning: oklch(0.76 0.19 65);
   --danger: oklch(0.65 0.22 24);
   --border: oklch(0.55 0.02 240);
   --ring: oklch(0.6488 0.1917 251.66);
@@ -20,6 +21,7 @@
   --color-popover: var(--popover);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-warning: var(--warning);
   --color-danger: var(--danger);
   --color-border: var(--border);
   --color-ring: var(--ring);
